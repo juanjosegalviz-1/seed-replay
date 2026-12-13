@@ -1,0 +1,62 @@
+name: Replay bug
+description: A seed that replays a different sequence than the docs or tests.
+title: "[replay] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Replay bugs depend on exact state: one extra draw changes every later value.
+        Please report the seed, the package version and the exact call order.
+
+  - type: input
+    id: version
+    attributes:
+      label: seed-replay version
+      description: Exact version from `npm ls seed-replay` or your package.json.
+      placeholder: 0.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: seed
+    attributes:
+      label: Seed
+      description: The value passed to `new RNG(...)` or `mulberry32(...)`, exactly as written in your code.
+      placeholder: "42"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The smallest script that shows the problem, plus the command you ran.
+      placeholder: |
+        import { RNG } from 'seed-replay';
+
+        const rng = new RNG(42);
+        console.log(rng.int(1, 6));
+
+        Run: node repro.mjs
+    validations:
+      required: true
+
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: What happened, and what you expected instead.
+      placeholder: |
+        Actual: prints 6
+        Expected: prints 4 for seed 42
+    validations:
+      required: true
+
+  - type: input
+    id: node-version
+    attributes:
+      label: Node.js version
+      description: Output of `node --version`. Replay results are expected to match on Node.js 22 and 24.
+      placeholder: v22.14.0
+    validations:
+      required: true
