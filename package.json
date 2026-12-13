@@ -1,11 +1,41 @@
 {
   "name": "seed-replay",
-  "version": "0.1.0",
-  "description": "Replay seeded JavaScript simulations with Mulberry32 and immutable shuffles.",
+  "version": "0.2.0",
+  "description": "Replay seeded JavaScript simulations with Mulberry32, state snapshots, and immutable shuffles.",
   "license": "MIT",
   "type": "module",
-  "exports": "./index.js",
-  "files": ["index.js"],
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/juanjosegalviz-1/seed-replay.git"
+  },
+  "homepage": "https://github.com/juanjosegalviz-1/seed-replay#readme",
+  "bugs": {
+    "url": "https://github.com/juanjosegalviz-1/seed-replay/issues"
+  },
+  "keywords": [
+    "prng",
+    "random",
+    "seeded",
+    "deterministic",
+    "mulberry32",
+    "rng",
+    "replay",
+    "shuffle"
+  ],
   "scripts": {
     "test": "node --test",
     "demo": "node example.js"
